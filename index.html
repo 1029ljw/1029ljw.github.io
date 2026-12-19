@@ -39,7 +39,7 @@
       "telephone": "+82-2-2138-3484",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "청계천로 71, 계원빌딩 10층",
+        "streetAddress": "청계천로 71, 계원빌딩 10층 1호",
         "addressLocality": "종로구",
         "addressRegion": "서울특별시",
         "postalCode": "03189",
@@ -202,6 +202,11 @@
   dl.visit dt { color: var(--muted); }
   dl.visit dd { margin: 0; }
 
+  ol.press { list-style: none; margin: 0; padding: 0; }
+  ol.press li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 0 0.7em; margin-bottom: 14px; }
+  ol.press .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  ol.press .src { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
   .sign { margin: 96px 0 0; padding-bottom: 88px; text-align: right; }
   .sign p { margin: 0; }
   .sign .who { margin-top: 10px; font-size: 21px; }
@@ -244,6 +249,7 @@
     .head { grid-template-columns: minmax(0, 1fr); }
     .photo { width: 136px; aspect-ratio: 3 / 4; margin: 0 auto 24px; }
     ol.career li { grid-template-columns: 5.1em minmax(0, 1fr); gap: 0 0.5em; }
+    ol.press li { grid-template-columns: 5.6em minmax(0, 1fr); gap: 0 0.5em; }
     .party th { width: 6.4em; padding: 12px 12px; white-space: nowrap; }
     .party td { padding: 12px 12px; }
     .btn { flex: 1 1 100%; text-align: center; }
@@ -271,7 +277,7 @@
       <table class="party">
         <tr><th scope="row">소 속</th><td>위솔브 법률사무소 파트너변호사</td></tr>
         <tr><th scope="row">전 문 분 야</th><td>민사법 (대한변호사협회 등록 전문변호사)</td></tr>
-        <tr><th scope="row">사 무 실</th><td>서울 종로구 청계천로 71, 계원빌딩 10층</td></tr>
+        <tr><th scope="row">사 무 실</th><td>서울 종로구 청계천로 71, 계원빌딩 10층 1호</td></tr>
         <tr><th scope="row">상 담</th><td>예약제, 02-2138-3484</td></tr>
       </table>
     </div>
@@ -314,8 +320,23 @@
       </div>
     </section>
 
+    <section aria-labelledby="s-press">
+      <h2 id="s-press"><span>3.</span><span>언론 보도·기고</span></h2>
+      <div class="body">
+        <ol class="press">
+          <li><span class="when">2026. 9. 16.</span><span><span class="src">미디어파인 칼럼</span><a href="https://www.mediafine.co.kr/news/articleView.html?idxno=89973">차용증 없는 대여금반환청구, 가능할까…법원이 보는 5가지 자료</a></span></li>
+          <li><span class="when">2026. 7. 28.</span><span><span class="src">일요신문 인터뷰</span><a href="https://www.ilyo.co.kr/?ac=article_view&amp;entry_id=512052">구미현 아워홈 전 회장, 동생들이 건 나인원한남 가압류 벗어나</a></span></li>
+          <li><span class="when">2026. 7. 7.</span><span><span class="src">세계비즈 기고</span><a href="https://www.segyebiz.com/newsView/20260707512784">전화 권유로 체결한 분양계약, &quot;청약철회로 계약금 돌려받을 수 있다&quot;</a></span></li>
+          <li><span class="when">2026. 5. 19.</span><span><span class="src">이투뉴스 인터뷰</span><a href="https://www.e2news.com/news/articleView.html?idxno=330563">&quot;억울함만으로는 부족&quot; 손해배상 분쟁에서 가장 중요한 기준은?</a></span></li>
+          <li><span class="when">2026. 3. 27.</span><span><span class="src">일요신문 인터뷰</span><a href="https://www.ilyo.co.kr/?ac=article_view&amp;entry_id=510095">[단독] 끝나지 않은 여진…구미현 아워홈 전 회장, 동생 구명진·구지은 건물 가압류 내막</a></span></li>
+          <li><span class="when">2026. 3. 26.</span><span><span class="src">미디어파인 인터뷰</span><a href="https://www.mediafine.co.kr/news/articleView.html?idxno=76374">전세보증금 못 받을 때… 언제부터 어떻게 대응해야 할까</a></span></li>
+          <li><span class="when">2025. 12. 25.</span><span><span class="src">CEO저널 인터뷰</span><a href="http://www.ceojhn.com/news/articleView.html?idxno=9179">[직업의 세계] 이주원 위솔브 법률사무소 변호사</a></span></li>
+        </ol>
+      </div>
+    </section>
+
     <section aria-labelledby="s-consult">
-      <h2 id="s-consult"><span>3.</span><span>상담 안내</span></h2>
+      <h2 id="s-consult"><span>4.</span><span>상담 안내</span></h2>
       <div class="body">
         <p>상담은 예약제로 운영합니다. 네이버 예약이나 전화(02-2138-3484)로 날짜를 먼저 잡아 주세요.</p>
         <p><a href="https://naver.me/FEUAaqWJ">네이버에서 방문상담 예약하기</a></p>
@@ -323,10 +344,10 @@
     </section>
 
     <section aria-labelledby="s-visit">
-      <h2 id="s-visit"><span>4.</span><span>오시는 길</span></h2>
+      <h2 id="s-visit"><span>5.</span><span>오시는 길</span></h2>
       <div class="body">
         <dl class="visit">
-          <dt>주소</dt><dd>서울 종로구 청계천로 71, 계원빌딩 10층 (03189)</dd>
+          <dt>주소</dt><dd>서울 종로구 청계천로 71, 계원빌딩 10층 1호 (03189)</dd>
           <dt>지하철</dt><dd>1호선 종각역, 2호선 을지로입구역에서 걸어서 5분</dd>
           <dt>버스</dt><dd>470번, 472번</dd>
           <dt>지도</dt><dd><a href="https://place.map.kakao.com/1672683901">카카오맵에서 보기</a></dd>
@@ -341,7 +362,7 @@
   </main>
 
   <footer>
-    <p>광고책임변호사 이주원 | 위솔브 법률사무소 | 서울 종로구 청계천로 71, 계원빌딩 10층 | 02-2138-3484</p>
+    <p>광고책임변호사 이주원 | 위솔브 법률사무소 | 서울 종로구 청계천로 71, 계원빌딩 10층 1호 | 02-2138-3484</p>
     <nav aria-label="다른 곳의 이주원 변호사 정보">
       <a href="https://www.lawtalk.co.kr/directory/profile/5616">로톡 프로필</a>
       <a href="https://blog.naver.com/1029_ljw">네이버 블로그</a>
