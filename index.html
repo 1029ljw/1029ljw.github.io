@@ -38,6 +38,11 @@
       "description": "위솔브 법률사무소 파트너변호사. 창원지방법원과 부산고등법원 재판연구원을 거친 대한변호사협회 등록 민사법 전문변호사. 대여금·약정금 청구, 임대차보증금 반환과 건물명도, 손해배상, 공사대금 같은 민사소송과 가압류·가처분, 강제집행, 형사고소 대리, 상속·이혼 사건을 맡고 있습니다.",
       "image": "https://leejuwonlaw.kr/leejuwon-photo.jpg",
       "telephone": "+82-2-2138-3484",
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:30", "closes": "22:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:30", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:30" }
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "청계천로 71, 계원빌딩 10층 1호",
@@ -202,6 +207,7 @@
   dl.visit { display: grid; grid-template-columns: 4.4em 1fr; gap: 6px 12px; margin: 0; }
   dl.visit dt { color: var(--muted); }
   dl.visit dd { margin: 0; }
+  dl.visit + p { margin-top: 12px; }
 
   ol.press { list-style: none; margin: 0; padding: 0; }
   ol.press li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 0 0.7em; margin-bottom: 14px; }
@@ -350,7 +356,12 @@
     <section aria-labelledby="s-consult">
       <h2 id="s-consult"><span>5.</span><span>상담 안내</span></h2>
       <div class="body">
-        <p>상담은 예약제로 운영합니다. 네이버 예약이나 전화(02-2138-3484)로 날짜를 먼저 잡아 주세요.</p>
+        <p>상담은 예약제로 운영하며, 상담 시간은 아래와 같습니다. 네이버 예약이나 전화(02-2138-3484)로 날짜를 먼저 잡아 주세요.</p>
+        <dl class="visit">
+          <dt>월~목</dt><dd>09:30~22:30</dd>
+          <dt>금</dt><dd>09:30~20:00</dd>
+          <dt>일</dt><dd>11:00~22:30</dd>
+        </dl>
         <p><a href="https://naver.me/FEUAaqWJ">네이버에서 방문상담 예약하기</a></p>
       </div>
     </section>
