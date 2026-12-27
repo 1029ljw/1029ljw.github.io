@@ -171,6 +171,12 @@
     text-decoration: none;
   }
   .btn.primary { background: var(--ink); color: var(--paper); }
+  /* 카카오톡: 휴대폰은 채팅방, PC는 로그인 없이 보이는 채널 홈(QR 코드)으로 연결 */
+  .on-pc { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .on-phone { display: none; }
+    .on-pc { display: inline-block; }
+  }
 
   .opening { margin: 80px 0 0; text-indent: 0.6em; }
   .daeum {
@@ -291,6 +297,8 @@
 
     <div class="actions">
       <a class="btn primary" href="https://naver.me/FEUAaqWJ">네이버에서 방문상담 예약</a>
+      <a class="btn on-phone" href="https://pf.kakao.com/_xgybxan/chat">카카오톡 문의</a>
+      <a class="btn on-pc" href="https://pf.kakao.com/_xgybxan">카카오톡 문의</a>
       <a class="btn" href="tel:+82221383484">전화 02-2138-3484</a>
     </div>
 
@@ -362,7 +370,8 @@
           <dt>금</dt><dd>09:30~20:00</dd>
           <dt>일</dt><dd>11:00~22:30</dd>
         </dl>
-        <p><a href="https://naver.me/FEUAaqWJ">네이버에서 방문상담 예약하기</a></p>
+        <p><a href="https://naver.me/FEUAaqWJ">네이버에서 방문상담 예약하기</a><br>
+          <a class="on-phone" href="https://pf.kakao.com/_xgybxan/chat">카카오톡으로 문의하기</a><a class="on-pc" href="https://pf.kakao.com/_xgybxan">카카오톡으로 문의하기</a></p>
       </div>
     </section>
 
