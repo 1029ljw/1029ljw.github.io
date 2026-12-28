@@ -172,6 +172,7 @@
     text-decoration: none;
   }
   .btn.primary { background: var(--ink); color: var(--paper); }
+  .nb { white-space: nowrap; }
   /* 카카오톡: 휴대폰은 채팅방, PC는 로그인 없이 보이는 채널 홈(QR 코드)으로 연결 */
   .on-pc { display: none; }
   @media (hover: hover) and (pointer: fine) {
@@ -267,6 +268,7 @@
     .party th { width: 6.4em; padding: 12px 12px; white-space: nowrap; }
     .party td { padding: 12px 12px; }
     .btn { flex: 1 1 100%; text-align: center; }
+    .btn.half { flex: 1 1 calc(50% - 6px); }
     .opening { margin-top: 64px; }
     :root { --indent: 1.5em; }
     h2 { font-size: 19px; }
@@ -292,7 +294,7 @@
         <tr><th scope="row">소 속</th><td>위솔브 법률사무소 파트너변호사</td></tr>
         <tr><th scope="row">전 문 분 야</th><td>민사법 (대한변호사협회 등록 전문변호사)</td></tr>
         <tr><th scope="row">사 무 실</th><td>서울 종로구 청계천로 71, 계원빌딩 10층 1호</td></tr>
-        <tr><th scope="row">상 담</th><td>예약제, 0507-1330-3485</td></tr>
+        <tr><th scope="row">상 담</th><td>예약제, 0507-1330-3485<br>문자를 먼저 남겨 주세요.</td></tr>
       </table>
     </div>
 
@@ -300,7 +302,9 @@
       <a class="btn primary" href="https://m.booking.naver.com/booking/5/bizes/915092/items/5091785">네이버에서 방문상담 예약</a>
       <a class="btn on-phone" href="https://pf.kakao.com/_xgybxan/chat">카카오톡 문의</a>
       <a class="btn on-pc" href="https://pf.kakao.com/_xgybxan">카카오톡 문의</a>
-      <a class="btn" href="tel:0507-1330-3485">전화 0507-1330-3485</a>
+      <a class="btn half on-phone" href="sms:050713303485">문자 문의</a>
+      <a class="btn half on-phone" href="tel:0507-1330-3485">전화 문의</a>
+      <a class="btn on-pc" href="tel:0507-1330-3485">문자·전화 0507-1330-3485</a>
     </div>
 
     <p class="opening">위 변호사에 관하여 다음과 같이 소개합니다.</p>
@@ -366,7 +370,7 @@
     <section aria-labelledby="s-consult">
       <h2 id="s-consult"><span>5.</span><span>상담 안내</span></h2>
       <div class="body">
-        <p>상담은 예약제로 운영하며, 상담 시간은 아래와 같습니다. 네이버 예약이나 전화(0507-1330-3485)로 날짜를 먼저 잡아 주세요.</p>
+        <p>상담은 예약제로 운영하며, 상담 시간은 아래와 같습니다. 네이버 예약이나 문자(<span class="nb">0507-1330-3485</span>)로 날짜를 먼저 잡아 주세요. 전화보다 문자를 먼저 주시고, 성함과 용건만 짧게 적어 주시면 연락드리겠습니다.</p>
         <dl class="visit">
           <dt>월~목</dt><dd>09:30~22:30</dd>
           <dt>금</dt><dd>09:30~20:00</dd>

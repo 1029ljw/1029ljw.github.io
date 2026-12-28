@@ -45,6 +45,7 @@ li{margin-bottom:8px}
 /* 휴대폰에서만 화면 아래에 늘 보이는 문의 단추 */
 .quick{display:none}
 .quick .btn{flex:1 1 0;padding:11px 8px;text-align:center}
+.quick .primary{flex-grow:1.6}
 @media (max-width:640px){.quick{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:8px 16px 12px;border-top:1px solid var(--ink);background:var(--paper)}}
 @media (hover:hover) and (pointer:fine){.quick{display:none}}
 .more{margin:56px 0 72px}
@@ -69,5 +70,6 @@ th,td{padding:10px 11px;font-size:15px}
 .grid tbody th{width:auto;min-width:4.6em}
 .case{padding:16px 16px 4px}
 .btn{flex:1 1 100%;text-align:center}
+.btn.half{flex:1 1 calc(50% - 6px)}
 }
 @media print{.quick,.actions,.more,footer nav,.top{display:none}a{text-decoration:none}h1{padding-top:24px}}
