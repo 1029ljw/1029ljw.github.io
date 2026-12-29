@@ -13,7 +13,7 @@
     '.ljw-sms .ljw-n{font-size:56px;font-weight:800;line-height:1.25;white-space:nowrap}' +
     '.ljw-sms .ljw-d{font-size:16px}' +
     '.ljw-sms .ljw-b>.ljw-f{margin-top:2px;font-size:13px;color:#c5ced1}' +
-    '@media (max-width:680px){.ljw-sms img{display:none}.ljw-sms .ljw-b{padding:18px 12px}.ljw-sms .ljw-t{font-size:18px}.ljw-sms .ljw-n{font-size:clamp(28px,10.5vw,48px)}.ljw-sms .ljw-d{font-size:15px}}';
+    '@media (max-width:680px){.ljw-sms img{display:none}.ljw-sms .ljw-b{padding:18px 12px}.ljw-sms .ljw-t{font-size:18px}.ljw-sms .ljw-n{font-size:clamp(24px,8.8vw,48px)}.ljw-sms .ljw-d{font-size:15px}}';
 
   function each(sel, root, fn) { Array.prototype.forEach.call(Array.prototype.slice.call(root.querySelectorAll(sel)), fn); }
   function isOld(a) { return /5719|2138-?3484/.test(a.getAttribute('href') || ''); }
