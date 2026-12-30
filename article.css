@@ -73,3 +73,12 @@ th,td{padding:10px 11px;font-size:15px}
 .btn.half{flex:1 1 calc(50% - 6px)}
 }
 @media print{.quick,.actions,.more,footer nav,.top{display:none}a{text-decoration:none}h1{padding-top:24px}}
+
+:root{--ink:#102746;--cell:#f1f5fa;--rule:#d3deea;--muted:#52647a;--seal:#194984;--dodum:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{letter-spacing:-.025em}.doc{max-width:788px}.top{align-items:center;border-color:var(--rule);padding-block:24px}.top a:first-child{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px}.top img{width:36px;height:36px}
+.top a:last-child{font-size:15px;color:var(--seal)}.top a:last-child::after{content:" ↗"}
+h1{font-family:var(--dodum);font-weight:700;letter-spacing:-.045em;text-align:left;padding:60px 0 35px;font-size:clamp(27px,4vw,40px);line-height:1.42;text-wrap:pretty}
+h2,h3,.party,.grid thead,.end,.more{font-family:var(--dodum)}
+h2{font-size:clamp(20px,2.2vw,25px)}h2 span:first-child{color:#5378a4;font:italic 1em/1.5 Georgia,serif}
+th{font-weight:600}.case{background:#f4f7fb;border:0;border-left:3px solid #376299}.end{font-size:16px;line-height:1.8}.end .author{display:flex;align-items:center;gap:22px;margin:0 0 22px;text-decoration:none}.author img{width:92px;height:112px;object-fit:cover;object-position:center 12%}.author b{display:block;font-size:21px;margin-bottom:4px}.author span{font-size:15px;color:#53667b}.author b{color:var(--ink)}.actions,.quick{gap:8px}.actions .btn{padding-inline:15px;text-align:center}.btn:hover{background:#244c80;color:#fff}.end .note{font-size:14px}.more p{font-weight:600}
+@media(max-width:640px){h1{padding-top:36px}.top{padding-block:15px}.top a:first-child{font-size:16px;gap:7px}.top a:last-child{font-size:14px}.top img{width:29px;height:29px}.body{padding-left:0}.end .author{gap:14px}.author b{font-size:18px}.author img{width:74px;height:94px}.author span{font-size:13px}.quick{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.quick .btn{font-size:14px}.quick .primary{flex-grow:2}}

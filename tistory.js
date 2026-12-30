@@ -3,37 +3,40 @@
   var NUM = '0507-1330-3485';
   var SMS = 'sms:' + NUM.replace(/-/g, '');
   var PHONE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  var HOME = 'https://leejuwonlaw.kr/';
   var CSS =
-    '.ljw-sms{box-sizing:border-box;display:flex;align-items:stretch;max-width:868px;margin:24px auto;background:#11181b;border-right:10px solid #5f9d3a;color:#fff!important;text-decoration:none!important;overflow:hidden}' +
-    '.ljw-sms img{display:block;flex:none;width:150px;margin:0!important;object-fit:cover;object-position:50% 12%}' +
-    '.ljw-sms .ljw-b{flex:1;min-width:0;container-type:inline-size;padding:22px 24px;text-align:center;line-height:1.5;word-break:keep-all}' +
-    '.ljw-sms .ljw-b>span{display:block;color:#fff}' +
-    '.ljw-sms .ljw-t{font-size:22px;font-weight:700}' +
-    '.ljw-sms .ljw-t b{color:#9ad35f}' +
-    '.ljw-sms .ljw-n{font-size:6vw;font-size:clamp(18px,10.6cqw,56px);font-weight:800;line-height:1.25;white-space:nowrap}' +
-    '.ljw-sms .ljw-d{font-size:16px}' +
-    '.ljw-sms .ljw-b>.ljw-f{margin-top:2px;font-size:13px;color:#c5ced1}' +
-    '@media (max-width:680px){.ljw-sms img{display:none}.ljw-sms .ljw-b{padding:18px 12px}.ljw-sms .ljw-t{font-size:17px}.ljw-sms .ljw-d{font-size:14px}}';
+    '.ljw-sms{box-sizing:border-box;display:flex;align-items:stretch;max-width:868px;margin:32px auto;background:#0d2446;color:white!important;overflow:hidden;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;text-align:left}' +
+    '.ljw-sms>img{display:block;flex:none;width:28%!important;max-width:190px!important;height:auto!important;margin:0!important;object-fit:cover;object-position:50% 12%}' +
+    '.ljw-sms .ljw-b{flex:1;min-width:0;padding:26px 5%;line-height:1.6;word-break:keep-all}' +
+    '.ljw-sms .ljw-b>span,.ljw-sms .ljw-b>a{display:block;color:white!important;margin:0;line-height:1.6;text-decoration:none}' +
+    '.ljw-sms .ljw-b>.ljw-t{font-size:16px;color:#c6ddfb!important;font-weight:600}' +
+    '.ljw-sms .ljw-b>.ljw-n{font-size:clamp(23px,4.2vw,36px);font-weight:700;letter-spacing:.005em;white-space:nowrap;margin:4px 0}' +
+    '.ljw-sms .ljw-b>.ljw-d{font-size:15px;color:#edf4ff!important}' +
+    '.ljw-sms .ljw-b>.ljw-f{display:inline-block;margin-top:18px;padding:9px 16px;background:white;color:#0d2446!important;font-size:14px;font-weight:bold}' +
+    '.ljw-sms a:hover,.ljw-sms a:focus-visible{text-decoration:underline!important;text-underline-offset:4px}' +
+    '@media(max-width:630px){.ljw-sms>img{display:none}.ljw-sms .ljw-b{padding:22px 20px}.ljw-sms .ljw-b>.ljw-n{font-size:26px}}';
 
   function each(sel, root, fn) { Array.prototype.forEach.call(Array.prototype.slice.call(root.querySelectorAll(sel)), fn); }
   function isOld(a) { return /5719|2138-?3484/.test(a.getAttribute('href') || ''); }
 
+  var bannerNumber = 0;
   function banner() {
-    var el = document.createElement(PHONE ? 'a' : 'div');
+    var el = document.createElement('aside');
     el.className = 'ljw-sms';
-    if (PHONE) el.href = SMS;
+    el.setAttribute('aria-label', '이주원 변호사 상담 안내');
+    var photo = bannerNumber++ % 2 ? 'leejuwon-studio.jpg' : 'leejuwon-photo.jpg';
     el.innerHTML =
-      '<img src="https://leejuwonlaw.kr/leejuwon-photo.jpg" alt="이주원 변호사">' +
-      '<span class="ljw-b"><span class="ljw-t">이주원 변호사 <b>문자 상담</b></span>' +
-      '<span class="ljw-n">' + NUM + '</span>' +
-      '<span class="ljw-d">성함과 사건 내용을 자세히 적어 주시면 연락드리겠습니다.</span>' +
-      '<span class="ljw-f">법률상담은 유료로 진행됩니다.</span></span>';
+      '<img loading="lazy" src="' + HOME + photo + '" alt="이주원 변호사">' +
+      '<div class="ljw-b"><span class="ljw-t">위솔브 법률사무소 · 이주원 변호사</span>' +
+      (PHONE ? '<a class="ljw-n" href="' + SMS + '">' + NUM + ' ↗</a>' : '<span class="ljw-n">' + NUM + '</span>') +
+      '<span class="ljw-d">성함과 지금 가장 궁금하신 점을 문자로 남겨 주시면 제가 직접 연락드리겠습니다. 상담은 유료 예약제로 진행합니다.</span>' +
+      '<a class="ljw-f" href="' + HOME + '#consult">상담료 확인 및 예약 ↗</a></div>';
     return el;
   }
 
   function relabel(node) {
     Array.prototype.forEach.call(node.childNodes, function (n) {
-      if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/긴급상담 및 문의|상담문의 및 예약/, '문자 상담');
+      if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/긴급상담 및 문의|상담문의 및 예약/, '문자 문의');
       else if (n.nodeType === 1) relabel(n);
     });
   }
@@ -42,6 +45,16 @@
     var style = document.createElement('style');
     style.textContent = CSS;
     document.head.appendChild(style);
+
+    // 개인 블로그의 공식 홈페이지 바로가기만 변경합니다.
+    if (location.hostname === '1029ljw.tistory.com') {
+      each('a[href]', document, function (a) {
+        if (a.textContent.trim() === '공식 홈페이지' && /^(www\.)?wesolve\.kr$/i.test(a.hostname)) {
+          a.href = HOME;
+          a.textContent = '이주원 변호사 홈페이지';
+        }
+      });
+    }
 
     /* 같은 표에 번호가 두 줄이면 한 줄만 남깁니다. */
     each('table', document, function (t) {
