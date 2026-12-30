@@ -46,8 +46,29 @@
     style.textContent = CSS;
     document.head.appendChild(style);
 
-    // 개인 블로그의 공식 홈페이지 바로가기만 변경합니다.
+    // 이주원 변호사 개인 블로그의 이전 소개문과 홈페이지 바로가기에만 적용합니다.
     if (location.hostname === '1029ljw.tistory.com') {
+      each('.inbox p.text_about', document, function (p) {
+        var bio = p.textContent.trim();
+        if (bio.indexOf('위솔브 법률사무소의 이주원 변호사입니다.') !== 0 ||
+            bio.indexOf('전 과정 이주원 변호사가 직접 소통, 진행합니다.') < 0 ||
+            bio.indexOf(NUM) < 0 || bio.indexOf('광고책임변호사') < 0) return;
+        var intro = '위솔브 법률사무소 이주원 변호사입니다.\n대한변호사협회 등록 민사법 전문변호사\n\n' +
+          '처음 뵙는 자리에서는 지금 무엇이 가장 마음에 걸리시는지부터 여쭙습니다.\n\n' +
+          '상담과 서면 작성, 법정 출석은 제가 직접 맡습니다. 재판이 끝나면 제가 먼저 연락드립니다. 궁금한 점은 문자나 카카오톡으로 남겨 주시면 직접 답해 드립니다.\n\n' +
+          '서울대학교 법학과 졸업\n성균관대학교 법학전문대학원 졸업\n전 부산고등법원 재판연구원\n전 법무법인 KL파트너스 변호사\n현 위솔브 법률사무소 파트너변호사\n\n' +
+          '상담 예약 ' + NUM + '\n서울 종로구 청계천로 71\n계원빌딩 10층 1호\n\n광고책임변호사 이주원';
+        p.textContent = intro;
+        p.style.whiteSpace = 'pre-line';
+        p.style.wordBreak = 'keep-all';
+        p.style.lineHeight = '1.75';
+        p.style.overflowWrap = 'anywhere';
+        var more = document.createElement('a');
+        more.href = HOME + '#consult';
+        more.textContent = '상담 방법과 비용 보기 ↗';
+        more.style.cssText = 'display:block;margin-top:14px;font-weight:bold;text-decoration:underline;text-underline-offset:4px';
+        p.appendChild(more);
+      });
       each('a[href]', document, function (a) {
         if (a.textContent.trim() === '공식 홈페이지' && /^(www\.)?wesolve\.kr$/i.test(a.hostname)) {
           a.href = HOME;
